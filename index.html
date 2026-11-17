@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neumorphic Buttons Animation</title><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="stage">
+  <header class="heading"><h1>Neumorphic Buttons</h1><h2>Animation</h2></header>
+  <section class="demo" aria-label="Neumorphic button animation demo">
+    <div class="button-stack">
+      <div class="relief" id="playRelief">
+        <button class="relief_hit" id="playButton" aria-label="Play animation">
+          <span class="relief_icon" aria-hidden="true">
+            <svg class="play-icon" viewBox="0 0 24 24"><circle class="relief_ring" cx="12" cy="12" r="9.5"/><path class="relief_glyph" d="M10 7.8 17 12l-7 4.2z"/></svg>
+            <svg class="pause-icon" viewBox="0 0 91 24"><path class="data-bars" d="M4 12V12 M12 12V12 M20 12V12 M28 12V12 M36 12V12 M44 12V12 M52 12V12 M60 12V12 M68 12V12 M76 12V12 M84 12V12"/></svg>
+          </span>
+          <span class="relief_deck"><span data-face="idle">Play</span><span data-face="playing">Pause</span></span>
+        </button>
+      </div>
+      <div class="relief" id="shareRelief">
+        <button class="relief_hit" id="shareButton" aria-label="Share">
+          <span class="relief_icon share-main" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 12 17 6M7 12l10 6"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></svg>
+          </span>
+          <span class="relief_deck"><span data-face="idle">Share</span></span>
+          <span class="socials" aria-label="Share destinations">
+            <span class="social x-social" data-social="X">X</span>
+            <span class="social fb-social" data-social="Facebook">f</span>
+            <span class="social link-social" data-social="Copy link">↗</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <div class="handle"><span>↗</span> @_code_and_chill_</div>
+  <section class="code-panels" aria-label="Code preview">
+    <article class="code-card"><h3><i></i>index.html</h3><pre><code>&lt;!-- every face is laid out at all
+     times, in ONE cell, pinned LEFT
+     -- the pill's width is the one
+     it is WEARING --&gt;
+&lt;span class="slot" data-slot&gt;
+  &lt;div class="relief"
+       data-state="idle"&gt;
+    &lt;button class="relief_hit"/&gt;
+    &lt;span class="relief_icon"&gt;
+      &lt;svg viewBox="0 0 24 24"&gt;
+        &lt;circle class="relief_ring"/&gt;
+        &lt;path class="relief_glyph"/&gt;
+      &lt;/svg&gt;
+    &lt;/span&gt;
+    &lt;span class="relief_deck"&gt;
+      &lt;span data-face="idle"&gt;Play&lt;/span&gt;
+      &lt;span data-face="playing"&gt;
+        &lt;svg viewBox="0 0 91 24"&gt;
+          &lt;path data-bars/&gt;
+        &lt;/svg&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/div&gt;
+&lt;/span&gt;</code></pre></article>
+    <article class="code-card"><h3><i></i>app.css</h3><pre><code>/* neumorphism has NO FILL: the
+   face is the pixel behind it —
+   only light makes it a button */
+.relief {
+  background: var(--surface);
+  box-shadow:
+    calc(var(--u) * var(--d) * -1)
+    calc(var(--u) * var(--d) * -1)
+    calc(var(--u) * var(--blur))
+    var(--lit),
+    calc(var(--u) * var(--d))
+    calc(var(--u) * var(--d))
+    calc(var(--u) * var(--blur))
+    var(--shade);
+  /* measured: the ink tracks the
+     pill edge on every frame of
+     the growth — it is UNCOVERED */
+  overflow: hidden;
+  width: var(--w, auto);
+  transition: width var(--w-ease);
+}</code></pre></article>
+    <article class="code-card"><h3><i></i>app.js</h3><pre><code>// TWO QUADS, at p=0 they tile the
+// play triangle, split down its
+// diagonal; at p=1 they are the pause
+// bars, so the triangle STANDS UP
+const TRI = [[9.2,7.6],[12.8,9.8],
+             [12.8,14.2],[9.2,16.4],
+             [12.8,9.8],[16.4,12],
+             [16.4,12],[12.8,14.2]];
+
+// twelve bars, ONE path, round caps
+// — a bar at rest is a zero-length
+// stroke, which draws as a DOT
+for (let i = 0; i &lt; BARS; i++) {
+  const h = 9.4 * levels[i];
+  d += `M${x(i)} ${12 - h}v${2 * h}`;
+}
+
+// levels are real: twelve log bands
+// off an analyser node, of audio
+// through a .wav sample.
+const r = t =&gt; shown[i] ? .55 : .12;
+shown[i] += (t - shown[i]) * r;</code></pre></article>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
